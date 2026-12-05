@@ -2,8 +2,6 @@ name: Build APK
 
 on:
   push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -25,11 +23,16 @@ jobs:
           gradle-version: 8.9
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Show APK location
+        run: find . -name "*.apk" -type f
 
       - name: Publish APK as a release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: SoundBoard APK
-          files: app/build/outputs/apk/debug/*.apk
+          files: |
+            build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/debug/*.apk
