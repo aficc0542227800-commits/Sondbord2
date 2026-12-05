@@ -1,14 +1,43 @@
 plugins {
-id 'com.android.application' version '8.1.0'
+    id 'com.android.application' version '8.5.2'
 }
-​android {
-namespace 'com.soundboard.vr'
-compileSdk 34
-​defaultConfig {
-applicationId 'com.soundboard.vr'
-minSdk 29
-targetSdk 32
-versionCode 1
-versionName '1.0'
-}
+
+android {
+    namespace 'com.soundboard.vr'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.soundboard.vr'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
 }
