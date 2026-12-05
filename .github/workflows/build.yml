@@ -2,6 +2,8 @@ name: Build APK
 
 on:
   push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -30,4 +32,4 @@ jobs:
         with:
           tag_name: latest
           name: SoundBoard APK
-          files: build/outputs/apk/debug/*.apk
+          files: app/build/outputs/apk/debug/*.apk
